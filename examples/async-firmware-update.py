@@ -90,12 +90,17 @@ async def scan(driver):
         return targets
     print()
     for target in targets:
-        kind = "control device" if target.control_device else "control gear"
-        print(f"A{target.address} ({kind}): firmware update version "
-              f"{target.version}, features {target.features:#04x}")
+        kind = ("control device"
+                if isinstance(target.destination, DeviceShort)
+                else "control gear")
+        print(f"A{target.destination.address} ({kind}): firmware update "
+              f"version {target.version}, "
+              f"features {target.features:#04x}")
 
-    shared = {t.address for t in targets if t.control_device} & \
-        {t.address for t in targets if not t.control_device}
+    shared = {t.destination.address for t in targets
+              if isinstance(t.destination, DeviceShort)} & \
+        {t.destination.address for t in targets
+         if not isinstance(t.destination, DeviceShort)}
     for a in sorted(shared):
         print(f"\nNote: short address {a} answered in both address spaces. "
               "If that is one bus unit holding both control gear and a "
