@@ -95,7 +95,7 @@ async def scan(driver):
                 else "control gear")
         print(f"A{target.destination.address} ({kind}): firmware update "
               f"version {target.version}, "
-              f"features {target.features:#04x}")
+              f"features [{target.features}]")
 
     shared = {t.destination.address for t in targets
               if isinstance(t.destination, DeviceShort)} & \
