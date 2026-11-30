@@ -57,10 +57,10 @@ import asyncio
 import sys
 
 from dali.address import (
-    FirmwareDeviceBroadcast,
-    FirmwareDeviceShort,
-    FirmwareGearBroadcast,
-    FirmwareGearShort,
+    DeviceBroadcast,
+    DeviceShort,
+    GearBroadcast,
+    GearShort,
 )
 from dalidrivers.typed.hid import tridonic
 from dalidrivers.typed.serial import DriverLubaRs232
@@ -129,12 +129,12 @@ async def main(args):
             # and none of them can be asked whether it worked; only do
             # this when the bus holds nothing but the product being
             # updated.
-            destination = (FirmwareDeviceBroadcast() if args.control_device
-                           else FirmwareGearBroadcast())
+            destination = (DeviceBroadcast() if args.control_device
+                           else GearBroadcast())
         else:
-            destination = (FirmwareDeviceShort(args.address)
+            destination = (DeviceShort(args.address)
                            if args.control_device
-                           else FirmwareGearShort(args.address))
+                           else GearShort(args.address))
 
         await update(driver, destination, image, args.block_size,
                      not args.no_restart)

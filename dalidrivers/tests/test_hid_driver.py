@@ -346,7 +346,7 @@ class TestCommandMode(unittest.TestCase):
 class TestCommandPacking(unittest.TestCase):
     def test_dali32_frame_is_packed_big_endian(self):
         """a 32-bit frame fills all four frame bytes of the report"""
-        cmd = firmware.StartFirmwareTransfer(address.FirmwareGearBroadcast())
+        cmd = firmware.StartFirmwareTransfer(address.GearBroadcast())
         data = tridonic._cmd(
             tridonic._CMD_SEND, 0x42,
             mode=tridonic._command_mode(cmd.frame),
@@ -397,7 +397,7 @@ class TestBusWatch(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(len(seen), 1, f"rtype {rtype:#04x} was not reported")
             cmd, response, error = seen[0]
             self.assertIsInstance(cmd, firmware.StartFirmwareTransfer)
-            self.assertEqual(cmd.destination, address.FirmwareGearBroadcast())
+            self.assertEqual(cmd.destination, address.GearBroadcast())
             self.assertIsNone(response)
             self.assertFalse(error)
 

@@ -9,7 +9,7 @@ import pytest
 from dali import firmware
 from dali.address import (
     DeviceShort,
-    FirmwareGearBroadcast,
+    GearBroadcast,
     GearShort,
     InstanceNumber,
 )
@@ -305,7 +305,7 @@ def _luba_event(dali_bytes):
 async def test_send_32_bit_frame_fills_the_whole_data_field():
     """A firmware transfer frame uses all four LUBA data bytes."""
     written = await _transmit(
-        firmware.StartFirmwareTransfer(FirmwareGearBroadcast()))
+        firmware.StartFirmwareTransfer(GearBroadcast()))
 
     assert written[0] == 0x59
     assert written[1] == DriverLubaRs232.LubaCmd.ADD_DALI_FRAME_TO_TX_CMD.value
