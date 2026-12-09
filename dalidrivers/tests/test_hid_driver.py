@@ -398,7 +398,12 @@ class TestBusWatch(unittest.IsolatedAsyncioTestCase):
             cmd, response, error = seen[0]
             self.assertIsInstance(cmd, firmware.StartFirmwareTransfer)
             self.assertEqual(cmd.destination, address.GearBroadcast())
-            self.assertIsNone(response)
+            # Part 105 Table 6 marks START FW TRANSFER as answering, so
+            # the watcher waits for one and reports it. Nothing replied
+            # to this frame, which is how a bus unit says "NO".
+            self.assertIsInstance(
+                response, firmware.StartFirmwareTransfer.response)
+            self.assertFalse(response.value)
             self.assertFalse(error)
 
     async def test_dali32_response_type_values(self):
