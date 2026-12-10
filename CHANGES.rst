@@ -15,7 +15,7 @@ Changes
   where ``Command.devicetype`` uses ``None`` for that instead.
 - Transmit and receive 32-bit frames in the LUBA serial driver and in the
   Tridonic DALI-USB driver, as IEC 62386-105 firmware transfer uses.  Needs
-  python-dali with ``dali.firmware``.  See
+  python-dali 1.0a5 or newer for the ``dali.firmware`` package.  See
   ``examples/async-firmware-update.py``.
 - The typed HID drivers (Tridonic DALI-USB, hasseb) gain a cross-platform
   hidapi backend (extra ``driver-hid``) so they also work on Windows and
