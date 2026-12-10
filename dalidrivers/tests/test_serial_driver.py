@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from dali import firmware
+from dali.firmware import general as firmware
 from dali.address import (
     DeviceShort,
     GearBroadcast,

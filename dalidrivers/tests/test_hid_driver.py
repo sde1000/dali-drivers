@@ -13,7 +13,7 @@ import unittest
 import pytest
 
 from dali import address
-from dali import firmware
+from dali.firmware import general as firmware
 from dali import frame as dali_frame
 from dali.exceptions import UnsupportedFrameTypeError
 from dali.gear.general import DAPC, QueryActualLevel

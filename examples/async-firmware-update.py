@@ -3,8 +3,8 @@
 
 Firmware transfer (IEC 62386-105) uses 32-bit forward frames, which are
 supported by the Tridonic DALI USB interface and by Lunatone LUBA RS232
-interfaces.  The commands live in dali.firmware and the update
-procedure in dali.firmware_sequences.
+interfaces.  The commands live in dali.firmware.general and the
+update procedure in dali.firmware.sequences.
 
 Bit 24 of a firmware transfer frame selects the address space, so a
 destination says both which short address is meant and whether it is
@@ -32,7 +32,7 @@ appears twice in the scan but only needs updating once.
 The block size is a property of the target product and comes from its
 firmware update documentation; there is no sensible default.  The
 image must already be in the part 105 Annex A update file format,
-block 0 included.  Read the warnings in dali.firmware_sequences before
+block 0 included.  Read the warnings in dali.firmware.sequences before
 pointing this at hardware you care about: none of this has been run
 against a unit that accepts a firmware image.
 
@@ -64,7 +64,10 @@ from dali.address import (
 )
 from dalidrivers.typed.hid import tridonic
 from dalidrivers.typed.serial import DriverLubaRs232
-from dali.firmware_sequences import FindFirmwareUpdateTargets, FirmwareUpdate
+from dali.firmware.sequences import (
+    FindFirmwareUpdateTargets,
+    FirmwareUpdate,
+)
 
 
 async def connect(uri):

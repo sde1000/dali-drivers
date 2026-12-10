@@ -656,7 +656,8 @@ class DriverLubaRs232(DriverSerialBase):
             until the LUBA device confirms it has sent the message before
             returning the frame ID.
 
-            32-bit frames are used for firmware transfer; see dali.firmware.
+            32-bit frames are used for firmware transfer; see
+            dali.firmware.general.
 
             :param tx: A single DALI command to send
             :param priority: IEC 62386-101 Table 22 transmit priority (1..5)
